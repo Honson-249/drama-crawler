@@ -1,0 +1,39 @@
+# 红果短剧爬虫：Android 模拟器 + Appium + 爬虫
+# 本地/服务器运行前请将 .env 中 APPIUM_SERVER_URL 留空或设为 http://android:4723（compose 会覆盖）
+# Linux 服务器需支持 KVM（嵌套虚拟化），并通常需以 --privileged 运行 android 容器
+
+services:
+  android:
+    image: budtmo/docker-android:emulator_11.0
+    container_name: hongguo-android
+    privileged: true
+    # Linux 宿主机若有 /dev/kvm，可改用 device 代替 privileged（按需取消下一行并注释 privileged）
+    # devices: ["/dev/kvm"]
+    environment:
+      - APPIUM=true
+      - DEVICE=Samsung Galaxy S10
+      - EMULATOR_ARGS=-no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+    ports:
+      - "4723:4723"   # Appium
+      - "5555:5555"   # ADB
+      - "6080:6080"   # noVNC（可选，用于调试）
+    volumes:
+      # 将项目根目录挂载到容器内，便于安装 APK（安装见 README）
+      - .:/root/hongguo
+    restart: unless-stopped
+
+  crawler:
+    build: .
+    container_name: hongguo-crawler
+    env_file: .env
+    environment:
+      - APPIUM_SERVER_URL=http://android:4723
+      - DEVICE_ID=
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - android
+    # 先等待 Appium 就绪再执行爬虫；首次部署需先在 android 容器内安装 APK（见 README）
+    command: ["sh", "-c", "python scripts/wait_for_appium.py && python scripts/run_crawler.py"]
+    restart: "no"

@@ -1,0 +1,27 @@
+# 敏感信息与本地配置
+.env
+.env.local
+
+# 数据与日志目录
+data/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/

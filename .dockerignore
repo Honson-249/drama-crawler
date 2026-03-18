@@ -1,0 +1,12 @@
+.git
+.env
+*.xapk
+*.apk
+data/
+logs/
+__pycache__
+*.pyc
+.venv
+venv
+*.md
+.cursor
