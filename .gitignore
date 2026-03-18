@@ -6,6 +6,10 @@
 data/
 logs/
 
+# 大文件（超过 GitHub 100MB 限制）
+*.apk
+*.xapk
+
 # Python
 __pycache__/
 *.pyc
