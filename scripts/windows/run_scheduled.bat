@@ -7,8 +7,12 @@ cd /d "%~dp0..\.."
 
 REM 日志文件路径
 set LOG_FILE=logs\scheduled_task_%date:~0,4%%date:~5,2%%date:~8,2%.log
+REM 日期格式：YYYY-MM-DD（用于数据库查询）
 set TODAY=%date:~0,4%-%date:~5,2%-%date:~8,2%
-set EXPORT_FILE=data\drama_%TODAY%.csv
+REM 日期格式：YYYYMMDD（用于文件名）
+set FILE_DATE=%date:~0,4%%date:~5,2%%date:~8,2%
+REM 导出文件路径：D:\dev\projects\crawler-data\红果短剧排行榜\红果短剧榜单_YYYYMMDD.csv
+set EXPORT_FILE=D:\dev\projects\crawler-data\红果短剧排行榜\红果短剧榜单_%FILE_DATE%.csv
 
 echo ============================================
 echo 红果短剧爬虫 - 定时任务
@@ -25,6 +29,7 @@ echo [爬虫] 执行完成
 echo.
 echo ============================================
 echo [导出] 开始校验并导出数据...
+echo 导出路径：%EXPORT_FILE%
 echo ============================================
 
 REM 执行数据校验与导出
